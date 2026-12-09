@@ -87,8 +87,12 @@ def delete_workout(id):
 
 @app.get("/exercises")
 def get_exercises():
-    return make_response(exercises_schema.dump(Exercise.query.all()), 200)
-
+    # Optional filter, e.g. /exercises?category=cardio
+    category = request.args.get("category")
+    query = Exercise.query
+    if category:
+        query = query.filter_by(category=category.strip().lower())
+    return make_response(exercises_schema.dump(query.all()), 200)
 
 @app.get("/exercises/<int:id>")
 def get_exercise(id):
