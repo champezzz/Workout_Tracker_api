@@ -135,3 +135,16 @@ def test_check_constraint_blocks_bad_duration_in_database(client):
             ))
             db.session.commit()
         db.session.rollback()
+
+
+
+# ---------- Filtering exercises ----------
+
+def test_filter_exercises_by_category(client):
+    client.post("/exercises", json={"name": "Rowing", "category": "cardio"})
+    names = [e["name"] for e in client.get("/exercises?category=cardio").get_json()]
+    assert names == ["Rowing"]
+
+
+def test_filter_with_no_matches_returns_empty_list(client):
+    assert client.get("/exercises?category=balance").get_json() == []
