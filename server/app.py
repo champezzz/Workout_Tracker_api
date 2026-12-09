@@ -54,6 +54,20 @@ def handle_model_error(err):
 def handle_not_found(err):
     return error("Resource not found.", 404)
 
+# ---------- Index ----------
+
+@app.get("/")
+def index():
+    """Welcome message with a list of the available endpoints."""
+    return make_response({
+        "message": "Welcome to the Workout Tracker API",
+        "endpoints": sorted(
+            f"{','.join(sorted(rule.methods - {'HEAD', 'OPTIONS'}))} {rule.rule}"
+            for rule in app.url_map.iter_rules()
+            if rule.endpoint != "static"
+        ),
+    }, 200)
+
 
 # ---------- Workouts ----------
 
