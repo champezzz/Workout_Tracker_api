@@ -135,3 +135,12 @@ def test_check_constraint_blocks_bad_duration_in_database(client):
             ))
             db.session.commit()
         db.session.rollback()
+
+
+
+# ---------- Index route ----------
+
+def test_index_lists_endpoints(client):
+    data = client.get("/").get_json()
+    assert data["message"] == "Welcome to the Workout Tracker API"
+    assert "GET /workouts" in data["endpoints"]
